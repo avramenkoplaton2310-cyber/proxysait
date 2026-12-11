@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: my-proxy
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: ACCESS_PASSWORD
+        sync: false
+      - key: NODE_VERSION
+        value: 22
